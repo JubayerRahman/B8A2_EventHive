@@ -1,0 +1,3469 @@
+{
+  "base": "http://localhost:3000/api/v1",
+  "runAt": "2026-11-30T16:07:18.881Z",
+  "results": [
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "organizer signup -> 201 with exact shape",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"User registered successfully\", got \"User registered successfully\"",
+          "warn": false
+        },
+        {
+          "label": "data keys are id,name,email,role,created_at,updated_at",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "data.id is a number",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "role is organizer",
+          "pass": true,
+          "detail": "expected \"organizer\", got \"organizer\"",
+          "warn": false
+        },
+        {
+          "label": "email echoed",
+          "pass": true,
+          "detail": "expected \"org1.1796054815919@eventhive-test.com\", got \"org1.1796054815919@eventhive-test.com\"",
+          "warn": false
+        },
+        {
+          "label": "password NOT returned",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "created_at ISO",
+          "pass": true,
+          "detail": "got \"2026-11-30T10:06:57.984Z\"",
+          "warn": false
+        },
+        {
+          "label": "updated_at ISO",
+          "pass": true,
+          "detail": "got \"2026-11-30T10:06:57.984Z\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "role omitted -> defaults to attendee",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "role defaults to attendee",
+          "pass": true,
+          "detail": "expected \"attendee\", got \"attendee\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "create remaining test users (org2, att2, att3)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "org2 signup status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "att2 signup status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "att3 signup status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "duplicate email -> 409",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 409",
+          "pass": true,
+          "detail": "expected 409, got 409",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Email already exists\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Email already exists\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "duplicate email with different letter case -> 409 (or 400)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "case-different email rejected (409/400)",
+          "pass": false,
+          "detail": "got 201",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/signup",
+          "status": 201,
+          "body": "{\"success\":true,\"message\":\"User registered successfully\",\"data\":{\"id\":182,\"name\":\"Test org1\",\"email\":\"ORG1.1796054815919@EVENTHIVE-TEST.COM\",\"role\":\"organizer\",\"created_at\":\"2026-11-30T10:06:59.857Z\",\"updated_at\":\"2026-11-30T10:06:59.857Z\"}}"
+        }
+      ]
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "empty body -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/signup",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "missing name -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/signup",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "missing password -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/signup",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "invalid email format -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/signup",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "1. POST /auth/signup",
+      "name": "invalid role (admin) -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/signup",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "2. POST /auth/login",
+      "name": "valid login -> 200 with token and exact user shape",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Login successful\", got \"Login successful\"",
+          "warn": false
+        },
+        {
+          "label": "data keys are token,user",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "user keys are id,name,email,role",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "token is a string",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "password NOT returned",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "user.role",
+          "pass": true,
+          "detail": "expected \"organizer\", got \"organizer\"",
+          "warn": false
+        },
+        {
+          "label": "JWT payload.id",
+          "pass": true,
+          "detail": "expected 177, got 177",
+          "warn": false
+        },
+        {
+          "label": "JWT payload.role",
+          "pass": true,
+          "detail": "expected \"organizer\", got \"organizer\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "2. POST /auth/login",
+      "name": "login all other test users",
+      "pass": true,
+      "checks": [
+        {
+          "label": "org2 login status",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "att1 login status",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "att2 login status",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "att3 login status",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "2. POST /auth/login",
+      "name": "wrong password -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid email or password\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid email or password\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "2. POST /auth/login",
+      "name": "unknown email -> 401 with the SAME message as wrong password",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid email or password\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid email or password\"}",
+          "warn": false
+        },
+        {
+          "label": "same message for both cases",
+          "pass": true,
+          "detail": "expected \"invalid email or password\", got \"invalid email or password\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "2. POST /auth/login",
+      "name": "missing fields -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        },
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "2. POST /auth/login",
+      "name": "invalid email format -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "organizer creates event -> 201 exact shape, available_seats = total_seats",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Event created successfully\", got \"Event created successfully\"",
+          "warn": false
+        },
+        {
+          "label": "event keys",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "available_seats equals total_seats",
+          "pass": true,
+          "detail": "expected 50, got 50",
+          "warn": false
+        },
+        {
+          "label": "price is the STRING \"1500.00\"",
+          "pass": true,
+          "detail": "expected \"1500.00\", got \"1500.00\"",
+          "warn": false
+        },
+        {
+          "label": "organizer_id from token",
+          "pass": true,
+          "detail": "expected 177, got 177",
+          "warn": false
+        },
+        {
+          "label": "total_seats is a number",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "date ISO",
+          "pass": true,
+          "detail": "got \"2026-12-30T10:07:01.461Z\"",
+          "warn": false
+        },
+        {
+          "label": "created_at ISO",
+          "pass": true,
+          "detail": "got \"2026-11-30T10:07:01.593Z\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "Authorization header WITHOUT 'Bearer ' prefix is accepted",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "organizer_id / available_seats in body are ignored",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "organizer_id still from token",
+          "pass": true,
+          "detail": "expected 177, got 177",
+          "warn": false
+        },
+        {
+          "label": "available_seats still = total_seats",
+          "pass": true,
+          "detail": "expected 50, got 50",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "free event (price 0) is allowed",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "price",
+          "pass": true,
+          "detail": "expected \"0.00\", got \"0.00\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "attendee -> 403",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"caller is not an organizer\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"caller is not an organizer\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "garbage token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "'Bearer' with no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "token signed with a different secret -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "missing required fields -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "missing title -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing description -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing category -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing date -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing location -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing total_seats -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing price -> 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "total_seats 0 / negative -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        },
+        {
+          "label": "negative total_seats",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/events",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "negative price -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "invalid date string -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "empty body -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "3. POST /events",
+      "name": "setup: more events (search target, booking target, seat-rule, price-calc, 1-seat, past, soon)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "create evSearch status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evBook status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evSeats status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evPrice status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evOne status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evCancel status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evDelFree status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evDelCancelled status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evPast status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "create evSoon status",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "4. GET /events",
+      "name": "public list -> 200, array, exact item shape",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Events retrieved successfully\", got \"Events retrieved successfully\"",
+          "warn": false
+        },
+        {
+          "label": "data is an array",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "data not empty",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "first item keys",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "price is string",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "4. GET /events",
+      "name": "ordered by created_at DESC (newest first)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "created_at is non-increasing",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "newer event appears before older event",
+          "pass": true,
+          "detail": "idx new=9, old=13",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "4. GET /events",
+      "name": "search matches title, case-insensitive, partial",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "finds the event via lowercase partial title",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "4. GET /events",
+      "name": "search matches description, case-insensitive",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "finds the event via description",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "4. GET /events",
+      "name": "search with no match -> 200 and data: []",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "data is an empty array",
+          "pass": true,
+          "detail": "[]",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "4. GET /events",
+      "name": "search term with SQL-ish chars does not crash (no 500)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "status is not 500",
+          "pass": true,
+          "detail": "got 200",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "5. GET /events/:id",
+      "name": "existing event -> 200 with organizer object",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Event retrieved successfully\", got \"Event retrieved successfully\"",
+          "warn": false
+        },
+        {
+          "label": "event keys incl. organizer",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "organizer keys are id,name,email",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "organizer.id",
+          "pass": true,
+          "detail": "expected 177, got 177",
+          "warn": false
+        },
+        {
+          "label": "organizer.email",
+          "pass": true,
+          "detail": "expected \"org1.1796054815919@eventhive-test.com\", got \"org1.1796054815919@eventhive-test.com\"",
+          "warn": false
+        },
+        {
+          "label": "organizer password not leaked",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "5. GET /events/:id",
+      "name": "non-numeric id -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "5. GET /events/:id",
+      "name": "negative / zero id -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "id -5",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "id 0",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "5. GET /events/:id",
+      "name": "huge id does not cause 500",
+      "pass": true,
+      "checks": [
+        {
+          "label": "status is 400 or 404 (not 500)",
+          "pass": true,
+          "detail": "got 400",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "5. GET /events/:id",
+      "name": "unknown id -> 404",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "owner updates title + total_seats -> 200, seats recalculated",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Event updated successfully\", got \"Event updated successfully\"",
+          "warn": false
+        },
+        {
+          "label": "event keys",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "title changed",
+          "pass": true,
+          "detail": "expected \"Renamed 1796054815919\", got \"Renamed 1796054815919\"",
+          "warn": false
+        },
+        {
+          "label": "total_seats = 60",
+          "pass": true,
+          "detail": "expected 60, got 60",
+          "warn": false
+        },
+        {
+          "label": "available_seats = 60 (nothing sold)",
+          "pass": true,
+          "detail": "expected 60, got 60",
+          "warn": false
+        },
+        {
+          "label": "price unchanged",
+          "pass": true,
+          "detail": "expected \"1500.00\", got \"1500.00\"",
+          "warn": false
+        },
+        {
+          "label": "description unchanged",
+          "pass": true,
+          "detail": "expected \"Test description\", got \"Test description\"",
+          "warn": false
+        },
+        {
+          "label": "created_at unchanged",
+          "pass": true,
+          "detail": "expected \"2026-11-30T10:07:01.593Z\", got \"2026-11-30T10:07:01.593Z\"",
+          "warn": false
+        },
+        {
+          "label": "updated_at refreshed",
+          "pass": true,
+          "detail": "2026-11-30T10:07:01.593Z -> 2026-11-30T10:07:05.355Z",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "partial update (only location) leaves other fields untouched",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "location changed",
+          "pass": true,
+          "detail": "expected \"New Venue\", got \"New Venue\"",
+          "warn": false
+        },
+        {
+          "label": "title untouched",
+          "pass": true,
+          "detail": "expected \"Renamed 1796054815919\", got \"Renamed 1796054815919\"",
+          "warn": false
+        },
+        {
+          "label": "total_seats untouched",
+          "pass": true,
+          "detail": "expected 60, got 60",
+          "warn": false
+        },
+        {
+          "label": "available_seats untouched",
+          "pass": true,
+          "detail": "expected 60, got 60",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "other organizer -> 403",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"not the owner\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"not the owner\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "attendee -> 403",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"caller is not an organizer\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"caller is not an organizer\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "unknown event -> 404 (even for a different organizer)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "invalid id -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "empty body -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Validation Error\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        }
+      ],
+      "calls": [
+        {
+          "method": "PATCH",
+          "path": "/events/400",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"Validation Error\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "invalid values -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "total_seats 0",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "price -1",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "empty title",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "bad date",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "unknown-only fields (e.g. organizer_id) do not count as an update -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "rejected with 400 (or ignored safely)",
+          "pass": true,
+          "detail": "got 400",
+          "warn": true
+        },
+        {
+          "label": "organizer_id NOT changed",
+          "pass": true,
+          "detail": "expected 177, got 177",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "attendee books 2 tickets -> 201, exact shape, total_price calculated",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Tickets booked successfully\", got \"Tickets booked successfully\"",
+          "warn": false
+        },
+        {
+          "label": "booking keys",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "event_id",
+          "pass": true,
+          "detail": "expected 405, got 405",
+          "warn": false
+        },
+        {
+          "label": "attendee_id from token",
+          "pass": true,
+          "detail": "expected 178, got 178",
+          "warn": false
+        },
+        {
+          "label": "tickets_booked",
+          "pass": true,
+          "detail": "expected 2, got 2",
+          "warn": false
+        },
+        {
+          "label": "total_price is string \"3000.00\"",
+          "pass": true,
+          "detail": "expected \"3000.00\", got \"3000.00\"",
+          "warn": false
+        },
+        {
+          "label": "status",
+          "pass": true,
+          "detail": "expected \"confirmed\", got \"confirmed\"",
+          "warn": false
+        },
+        {
+          "label": "created_at ISO",
+          "pass": true,
+          "detail": "got \"2026-11-30T10:07:06.854Z\"",
+          "warn": false
+        },
+        {
+          "label": "event.available_seats decreased to 48",
+          "pass": true,
+          "detail": "expected 48, got 48",
+          "warn": false
+        },
+        {
+          "label": "event.total_seats unchanged",
+          "pass": true,
+          "detail": "expected 50, got 50",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "organizer booking THEIR OWN event -> 403",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"organizers cannot book their own events\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"organizers cannot book their own events\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "organizer booking ANOTHER organizer's event -> 201",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "attendee_id is org2",
+          "pass": true,
+          "detail": "expected 179, got 179",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "unknown event -> 404",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Not Found\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Not Found\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "insufficient seats -> 400 and seats unchanged",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Sold Out / Insufficient seats\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Sold Out / Insufficient seats\"}",
+          "warn": false
+        },
+        {
+          "label": "available_seats unchanged after failed booking",
+          "pass": true,
+          "detail": "expected 47, got 47",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "event date already passed -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"event date has already passed\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"event date has already passed\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "validation: tickets 0 / negative / decimal / missing fields -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid ticket ammount\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid ticket ammount\"}",
+          "warn": false
+        },
+        {
+          "label": "validation error has errors[] with {field, message}",
+          "pass": false,
+          "detail": "",
+          "warn": true
+        },
+        {
+          "label": "negative tickets",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "decimal tickets",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing tickets_booked",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "missing event_id",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "empty body",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/bookings",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"invalid ticket ammount\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/bookings",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"invalid id\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/bookings",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"invalid id\"}"
+        }
+      ]
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "decimal price math: 99.99 x 3 = \"299.97\"",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "total_price",
+          "pass": true,
+          "detail": "expected \"299.97\", got \"299.97\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "booking exactly the remaining seats works, one more is sold out",
+      "pass": true,
+      "checks": [
+        {
+          "label": "17 seats left",
+          "pass": true,
+          "detail": "expected 17, got 17",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "available_seats is now 0",
+          "pass": true,
+          "detail": "expected 0, got 0",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Sold Out / Insufficient seats\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Sold Out / Insufficient seats\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "8. POST /bookings",
+      "name": "CONCURRENCY: 3 users race for the last seat -> exactly one 201",
+      "pass": true,
+      "checks": [
+        {
+          "label": "exactly one booking succeeded",
+          "pass": true,
+          "detail": "expected 1, got 1",
+          "warn": false
+        },
+        {
+          "label": "others rejected with 400",
+          "pass": true,
+          "detail": "statuses: 201,400,400",
+          "warn": false
+        },
+        {
+          "label": "available_seats is 0 (never negative)",
+          "pass": true,
+          "detail": "expected 0, got 0",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "SEAT RULE: 50 seats, 10 sold, total_seats -> 60 gives available 50",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "total_seats",
+          "pass": true,
+          "detail": "expected 60, got 60",
+          "warn": false
+        },
+        {
+          "label": "available_seats = 60 - 10",
+          "pass": true,
+          "detail": "expected 50, got 50",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "SEAT RULE: total_seats below sold tickets -> 400, nothing changes",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"total_seats cannot be lower than tickets already sold\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"total_seats cannot be lower than tickets already sold\"}",
+          "warn": false
+        },
+        {
+          "label": "total_seats unchanged",
+          "pass": true,
+          "detail": "expected 60, got 60",
+          "warn": false
+        },
+        {
+          "label": "available_seats unchanged",
+          "pass": true,
+          "detail": "expected 50, got 50",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "SEAT RULE: total_seats equal to sold -> 200 with available 0",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "available_seats",
+          "pass": true,
+          "detail": "expected 0, got 0",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "6. PATCH /events/:id",
+      "name": "price change does not alter existing bookings' total_price",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "new price",
+          "pass": true,
+          "detail": "expected \"250.00\", got \"250.00\"",
+          "warn": false
+        },
+        {
+          "label": "existing booking keeps 10 x 100.00 = \"1000.00\"",
+          "pass": true,
+          "detail": "expected \"1000.00\", got \"1000.00\"",
+          "warn": false
+        },
+        {
+          "label": "new booking uses new price",
+          "pass": true,
+          "detail": "expected \"250.00\", got \"250.00\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "9. GET /bookings",
+      "name": "returns own bookings, newest first, exact nested shape",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Bookings retrieved successfully\", got \"Bookings retrieved successfully\"",
+          "warn": false
+        },
+        {
+          "label": "data is an array with items",
+          "pass": true,
+          "detail": "len=4",
+          "warn": false
+        },
+        {
+          "label": "item keys are id,event,tickets_booked,total_price,status,created_at",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "event keys are id,title,date,location",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "event.date ISO",
+          "pass": true,
+          "detail": "got \"2026-12-30T10:07:01.997Z\"",
+          "warn": false
+        },
+        {
+          "label": "created_at is non-increasing (newest first)",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "nested event title matches",
+          "pass": true,
+          "detail": "expected \"Book Target 1796054815919\", got \"Book Target 1796054815919\"",
+          "warn": false
+        },
+        {
+          "label": "total_price string",
+          "pass": true,
+          "detail": "expected \"3000.00\", got \"3000.00\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "9. GET /bookings",
+      "name": "does NOT include other users' bookings",
+      "pass": true,
+      "checks": [
+        {
+          "label": "org2's booking is not in att1's list",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "org2 sees own booking",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "org2 does not see att1's booking",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "9. GET /bookings",
+      "name": "user with no bookings -> 200 and data: []",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "data is []",
+          "pass": true,
+          "detail": "[]",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "9. GET /bookings",
+      "name": "no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "9. GET /bookings",
+      "name": "garbage token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "setup + cancel own booking -> 200, status cancelled, seats restored",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "seats after booking",
+          "pass": true,
+          "detail": "expected 6, got 6",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Booking cancelled successfully\", got \"Booking cancelled successfully\"",
+          "warn": false
+        },
+        {
+          "label": "booking keys",
+          "pass": true,
+          "detail": "missing: [] extra: []",
+          "warn": false
+        },
+        {
+          "label": "status",
+          "pass": true,
+          "detail": "expected \"cancelled\", got \"cancelled\"",
+          "warn": false
+        },
+        {
+          "label": "tickets_booked unchanged",
+          "pass": true,
+          "detail": "expected 4, got 4",
+          "warn": false
+        },
+        {
+          "label": "total_price unchanged",
+          "pass": true,
+          "detail": "expected \"200.00\", got \"200.00\"",
+          "warn": false
+        },
+        {
+          "label": "updated_at refreshed",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "seats restored to 10",
+          "pass": true,
+          "detail": "expected 10, got 10",
+          "warn": false
+        },
+        {
+          "label": "booking now shows as cancelled in list",
+          "pass": true,
+          "detail": "expected \"cancelled\", got \"cancelled\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "cancelling again -> 409 and seats NOT restored twice",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 409",
+          "pass": true,
+          "detail": "expected 409, got 409",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Conflict\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Conflict\"}",
+          "warn": false
+        },
+        {
+          "label": "seats still 10",
+          "pass": true,
+          "detail": "expected 10, got 10",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "someone else's booking -> 403 (and it stays confirmed)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Forbidden\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Forbidden\"}",
+          "warn": false
+        },
+        {
+          "label": "org2's booking still confirmed",
+          "pass": true,
+          "detail": "expected \"confirmed\", got \"confirmed\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "unknown booking -> 404",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"Not found\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Not found\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "invalid id -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "an organizer can cancel their own booking -> 200",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "status",
+          "pass": true,
+          "detail": "expected \"cancelled\", got \"cancelled\"",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "concurrent double-cancel restores seats only once",
+      "pass": false,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "exactly one 200",
+          "pass": false,
+          "detail": "expected 1, got 3",
+          "warn": false
+        },
+        {
+          "label": "others are 409",
+          "pass": false,
+          "detail": "expected 2, got 0",
+          "warn": false
+        },
+        {
+          "label": "seats back to 10 (not 13)",
+          "pass": false,
+          "detail": "expected 10, got 16",
+          "warn": false
+        }
+      ],
+      "calls": [
+        {
+          "method": "PATCH",
+          "path": "/bookings/305/cancel",
+          "status": 200,
+          "body": "{\"success\":true,\"message\":\"Booking cancelled successfully\",\"data\":{\"id\":305,\"event_id\":409,\"attendee_id\":180,\"tickets_booked\":3,\"total_price\":\"150.00\",\"status\":\"cancelled\",\"created_at\":\"2026-11-30T10:07:15.144Z\",\"updated_at\":\"2026-11-30T10:07:15.332Z\"}}"
+        },
+        {
+          "method": "PATCH",
+          "path": "/bookings/305/cancel",
+          "status": 200,
+          "body": "{\"success\":true,\"message\":\"Booking cancelled successfully\",\"data\":{\"id\":305,\"event_id\":409,\"attendee_id\":180,\"tickets_booked\":3,\"total_price\":\"150.00\",\"status\":\"cancelled\",\"created_at\":\"2026-11-30T10:07:15.144Z\",\"updated_at\":\"2026-11-30T10:07:15.329Z\"}}"
+        },
+        {
+          "method": "GET",
+          "path": "/events/409",
+          "status": 200,
+          "body": "{\"success\":true,\"message\":\"Event retrieved successfully\",\"data\":{\"id\":409,\"title\":\"Cancel Restore 1796054815919\",\"description\":\"Test description\",\"category\":\"tech\",\"date\":\"2026-12-30T10:07:02.207Z\",\"location\":\"Dhaka Tech Hub\",\"total_seats\":10,\"available_seats\":16,\"price\":\"50.00\",\"organizer_id\":177,\""
+        }
+      ]
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "no token -> 401",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 401",
+          "pass": true,
+          "detail": "expected 401, got 401",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"missing / invalid token\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "other organizer -> 403",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"not the owner\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"not the owner\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "attendee -> 403",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 403",
+          "pass": true,
+          "detail": "expected 403, got 403",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"caller is not an organizer\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"caller is not an organizer\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "unknown event -> 404",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"event not found\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "invalid id -> 400",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "event WITH confirmed bookings -> 400 and event still exists",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"event has confirmed bookings\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"event has confirmed bookings\"}",
+          "warn": false
+        },
+        {
+          "label": "event still retrievable",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "event without bookings -> 200, data null, then 404",
+      "pass": true,
+      "checks": [
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "body.success is true",
+          "pass": true,
+          "detail": "got true",
+          "warn": false
+        },
+        {
+          "label": "body.message",
+          "pass": true,
+          "detail": "expected \"Event deleted successfully\", got \"Event deleted successfully\"",
+          "warn": false
+        },
+        {
+          "label": "data is null",
+          "pass": true,
+          "detail": "null",
+          "warn": false
+        },
+        {
+          "label": "GET afterwards -> 404",
+          "pass": true,
+          "detail": "expected 404, got 404",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "7. DELETE /events/:id",
+      "name": "event whose only booking is CANCELLED -> deleted (cascade)",
+      "pass": false,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": true,
+          "detail": "expected 201, got 201",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 200",
+          "pass": true,
+          "detail": "expected 200, got 200",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 200",
+          "pass": false,
+          "detail": "expected 200, got 500",
+          "warn": false
+        },
+        {
+          "label": "cancelled booking removed with its event",
+          "pass": false,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": [
+        {
+          "method": "PATCH",
+          "path": "/bookings/306/cancel",
+          "status": 200,
+          "body": "{\"success\":true,\"message\":\"Booking cancelled successfully\",\"data\":{\"id\":306,\"event_id\":411,\"attendee_id\":178,\"tickets_booked\":2,\"total_price\":\"3000.00\",\"status\":\"cancelled\",\"created_at\":\"2026-11-30T10:07:17.185Z\",\"updated_at\":\"2026-11-30T10:07:18.285Z\"}}"
+        },
+        {
+          "method": "DELETE",
+          "path": "/events/411",
+          "status": 500,
+          "body": "{\"success\":false,\"message\":\"Internal Server Error\"}"
+        },
+        {
+          "method": "GET",
+          "path": "/bookings",
+          "status": 200,
+          "body": "{\"success\":true,\"message\":\"Bookings retrieved successfully\",\"data\":[{\"id\":306,\"event\":{\"id\":411,\"title\":\"Delete Cancelled 1796054815919\",\"date\":\"2026-12-30T10:07:02.335Z\",\"location\":\"Dhaka Tech Hub\"},\"tickets_booked\":2,\"total_price\":\"3000.00\",\"status\":\"cancelled\",\"created_at\":\"2026-11-30T10:07:17.18"
+        }
+      ]
+    },
+    {
+      "endpoint": "10. PATCH /bookings/:id/cancel",
+      "name": "cannot cancel after the event started -> 400 (waits ~25s)",
+      "pass": false,
+      "checks": [
+        {
+          "label": "HTTP status is 201",
+          "pass": false,
+          "detail": "expected 201, got 400",
+          "warn": false
+        },
+        {
+          "label": "HTTP status is 400",
+          "pass": true,
+          "detail": "expected 400, got 400",
+          "warn": false
+        },
+        {
+          "label": "error body has success:false",
+          "pass": true,
+          "detail": "got {\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        },
+        {
+          "label": "error body has string message",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        },
+        {
+          "label": "no stack trace / raw SQL leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"invalid id\"}",
+          "warn": false
+        },
+        {
+          "label": "seats NOT restored (still 9)",
+          "pass": false,
+          "detail": "expected 9, got 10",
+          "warn": false
+        }
+      ],
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/bookings",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"event date has already passed\"}"
+        },
+        {
+          "method": "PATCH",
+          "path": "/bookings/undefined/cancel",
+          "status": 400,
+          "body": "{\"success\":false,\"message\":\"invalid id\"}"
+        },
+        {
+          "method": "GET",
+          "path": "/events/413",
+          "status": 200,
+          "body": "{\"success\":true,\"message\":\"Event retrieved successfully\",\"data\":{\"id\":413,\"title\":\"Soon Event 1796054815919\",\"description\":\"Test description\",\"category\":\"tech\",\"date\":\"2026-11-30T10:07:27.464Z\",\"location\":\"Dhaka Tech Hub\",\"total_seats\":10,\"available_seats\":10,\"price\":\"10.00\",\"organizer_id\":177,\"orga"
+        }
+      ]
+    },
+    {
+      "endpoint": "Global",
+      "name": "unknown route returns JSON-ish 404 (not 500 / HTML stack)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "status 404",
+          "pass": true,
+          "detail": "got 404",
+          "warn": false
+        },
+        {
+          "label": "no stack trace leaked",
+          "pass": true,
+          "detail": "",
+          "warn": false
+        }
+      ],
+      "calls": []
+    },
+    {
+      "endpoint": "Global",
+      "name": "malformed JSON body -> 400 (not 500)",
+      "pass": true,
+      "checks": [
+        {
+          "label": "status is 400",
+          "pass": false,
+          "detail": "got 500",
+          "warn": true
+        },
+        {
+          "label": "no stack trace leaked",
+          "pass": true,
+          "detail": "{\"success\":false,\"message\":\"Internal Server Error\"}",
+          "warn": false
+        }
+      ],
+      "calls": []
+    }
+  ]
+}
