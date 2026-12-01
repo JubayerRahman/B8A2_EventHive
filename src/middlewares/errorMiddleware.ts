@@ -5,7 +5,8 @@ const errorMiddleware = (error: Error, req: Request, res: Response, next: NextFu
     if (error instanceof AppError) {
         return res.status(error.statusCode).json({
             "success": false,
-            "message": error.message
+            "message": error.message,
+            ...(error.errors ? { errors: error.errors } : {}),
         })
     }
 
