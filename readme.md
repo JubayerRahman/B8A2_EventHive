@@ -49,3 +49,10 @@ Base URL: `/api/v1`
 - **Authenticated:** Any authenticated user.
 - **Event Owner:** Only the organizer who created the event.
 - **Booking Owner:** Only the user who made the booking.
+
+## How to isntall:
+
+1. Just clone the project in your local device with **Git clone** and the repo link.
+2. then in the terminal of the same folder hit **npm i** 
+3. add the **.env.example** files veriable into **.env** file 
+4. now hit **npm run dev** the project will run on your local server.
