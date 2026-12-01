@@ -75,12 +75,12 @@ import bcrypt from "bcrypt";
 import { z } from "zod";
 var UserValidation = z.object({
   name: z.string().trim().min(1, "Name is requaired"),
-  email: z.email("plese provide a valid email"),
+  email: z.string().trim().toLowerCase().pipe(z.email("please provide a valid email")),
   password: z.string().min(6, "Password must be at least 6 characters"),
   role: z.enum(["attendee", "organizer"]).default("attendee")
 });
 var LoginUserValidation = z.object({
-  email: z.email("plese provide a valid email"),
+  email: z.string().trim().toLowerCase().pipe(z.email("please provide a valid email")),
   password: z.string().min(1, "Password is required")
 });
 
@@ -223,7 +223,8 @@ var errorMiddleware = (error, req, res, next) => {
   if (error instanceof AppError_default) {
     return res.status(error.statusCode).json({
       "success": false,
-      "message": error.message
+      "message": error.message,
+      ...error.errors ? { errors: error.errors } : {}
     });
   }
   return res.status(500).json({
