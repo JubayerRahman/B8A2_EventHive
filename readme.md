@@ -22,3 +22,30 @@ The entire system is designed around these two primary roles, with features that
 ## 🎯 Project Goal
 
 EventHive aims to provide a structured and reliable backend foundation for event management and ticket booking, making event organization and attendee booking simpler and more efficient.
+
+
+## ✨ API Endpoints:
+
+
+Base URL: `/api/v1`
+
+| # | Method | Endpoint | Access | Description |
+|---|---|---|---|---|
+| 1 | `POST` | `/auth/signup` | Public | Register a new user (attendee or organizer). |
+| 2 | `POST` | `/auth/login` | Public | Authenticate user and generate JWT access token. |
+| 3 | `POST` | `/events` | Organizer | Create a new event. |
+| 4 | `GET` | `/events` | Public | Retrieve all events or search events by title and description. |
+| 5 | `GET` | `/events/:id` | Public | Retrieve event details, including organizer information. |
+| 6 | `PATCH` | `/events/:id` | Event Owner | Update an existing event. |
+| 7 | `DELETE` | `/events/:id` | Event Owner | Delete an event if it has no confirmed bookings. |
+| 8 | `POST` | `/bookings` | Authenticated | Book event tickets with automatic price and seat calculations. |
+| 9 | `GET` | `/bookings` | Authenticated | Retrieve the authenticated user's booking history. |
+| 10 | `PATCH` | `/bookings/:id/cancel` | Booking Owner | Cancel a booking and restore available seats. |
+
+### Access Control
+
+- **Public:** No authentication required.
+- **Organizer:** Authenticated users with the `organizer` role.
+- **Authenticated:** Any authenticated user.
+- **Event Owner:** Only the organizer who created the event.
+- **Booking Owner:** Only the user who made the booking.
