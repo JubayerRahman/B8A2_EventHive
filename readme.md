@@ -19,9 +19,9 @@ The entire system is designed around these two primary roles, with features that
 9. **Smart Database Operations** – Implements structured database queries and handles related operations efficiently.
 10. **Automatic Price & Seat Calculation** – Automatically calculates booking costs and updates available seats based on ticket reservations.
 
-## 🎯 Project Goal
+##  🌐  Vercel live link
 
-EventHive aims to provide a structured and reliable backend foundation for event management and ticket booking, making event organization and attendee booking simpler and more efficient.
+### [Live Link click here](https://eventhivebyohee-jubayerrahmans-projects.vercel.app)
 
 
 ## ✨ API Endpoints:
